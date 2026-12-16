@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUMANAS COM RODRIGO — Portal Complementar</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">HUMANAS COM RODRIGO</a>
+      <div class="nav-links">
+        <a class="active" href="./index.html" onclick="pulseNav(this)">Menu Total</a>
+        <a data-color="hist-g" href="#sec-hist-geral" onclick="jumpTo('hist-geral', this)">História Geral</a>
+        <a data-color="hist-b" href="#sec-hist-brasil" onclick="jumpTo('hist-brasil', this)">História do Brasil</a>
+        <a data-color="arte" href="#sec-arte" onclick="jumpTo('arte', this)">História da Arte</a>
+        <a data-color="fil" href="#sec-filosofia" onclick="jumpTo('filosofia', this)">Filosofia</a>
+        <a data-color="soc" href="#sec-sociologia" onclick="jumpTo('sociologia', this)">Sociologia</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="title-band animate-in">
+      <div>
+        <div class="kicker" style="color: var(--accent); margin-bottom: 4px;">Extensivo Pré-Vestibular • BNCC + ENEM, UFG, FUVEST, UNICAMP e UFU</div>
+        <h1>HUMANAS COM RODRIGO</h1>
+        <p>Passe o cursor sobre cada disciplina para explorar os módulos, fontes ampliadas e glossários, linhas do tempo e trilhas de 70 questões comentadas (Base, ENEM, UFG/UFU, FUVEST, UNICAMP e Discursivas).</p>
+      </div>
+      <div>
+        <a class="social-btn" style="margin-top: 0;" href="https://www.instagram.com/professorrodrigo_cn/" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span>@professorrodrigo_cn</span></a>
+      </div>
+    </section>
+
+    <section class="accordion-gallery animate-in" aria-label="Disciplinas do Portal">
+      <div class="acc-panel hist-g" style="background-image: url('./assets/img/historia-geral.jpg');" onclick="selectDisc('hist-geral', this)">
+        <div class="acc-content">
+          <span class="acc-badge">19 Módulos</span>
+          <h2 class="acc-title">História Geral</h2>
+          <p class="acc-desc">Da Antiguidade Oriental ao Tempo Presente em ordem cronológica. Clique para abrir os módulos (100% completa! Todos os 19 módulos (incluindo G19 América Latina séc. XX) com glossário e 70 questões cada).</p>
+        </div>
+      </div>
+
+      <div class="acc-panel hist-b" style="background-image: url('./assets/img/historia-brasil.jpg');" onclick="selectDisc('hist-brasil', this)">
+        <div class="acc-content">
+          <span class="acc-badge">18 Módulos</span>
+          <h2 class="acc-title">História do Brasil</h2>
+          <p class="acc-desc">Colônia e Império já completos! B01 a B09 disponíveis com glossário e 70 questões comentadas cada.</p>
+        </div>
+      </div>
+
+      <div class="acc-panel fil" style="background-image: url('./assets/img/filosofia.jpg');" onclick="selectDisc('filosofia', this)">
+        <div class="acc-content">
+          <span class="acc-badge">32 Módulos</span>
+          <h2 class="acc-title">Filosofia</h2>
+          <p class="acc-desc">Do pensamento clássico grego aos debates éticos, epistemológicos e políticos contemporâneos.</p>
+        </div>
+      </div>
+
+      <div class="acc-panel soc" style="background-image: url('./assets/img/sociologia.jpg');" onclick="selectDisc('sociologia', this)">
+        <div class="acc-content">
+          <span class="acc-badge">32 Módulos</span>
+          <h2 class="acc-title">Sociologia</h2>
+          <p class="acc-desc">Clássicos, contemporâneos internacionais e brasileiros e Pensamento Social Brasileiro.</p>
+        </div>
+      </div>
+
+      <div class="acc-panel arte" style="background-image: url('./assets/img/historia-arte.jpg');" onclick="selectDisc('arte', this)">
+        <div class="acc-content">
+          <span class="acc-badge">16 Módulos</span>
+          <h2 class="acc-title">História da Arte</h2>
+          <p class="acc-desc">Leitura iconográfica e estética, das cavernas e do Barroco às vanguardas e arte contemporânea.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-btns">
+        <button class="filter-btn active" data-disc="all" onclick="filterDisc('all', this)">Todas (117)</button>
+        <button class="filter-btn" data-disc="hist-geral" onclick="filterDisc('hist-geral', this)">História Geral (19)</button>
+        <button class="filter-btn" data-disc="hist-brasil" onclick="filterDisc('hist-brasil', this)">História do Brasil (18)</button>
+        <button class="filter-btn" data-disc="arte" onclick="filterDisc('arte', this)">História da Arte (16)</button>
+        <button class="filter-btn" data-disc="filosofia" onclick="filterDisc('filosofia', this)">Filosofia (32)</button>
+        <button class="filter-btn" data-disc="sociologia" onclick="filterDisc('sociologia', this)">Sociologia (32)</button>
+      </div>
+      <input class="search-input" type="search" placeholder="Buscar módulo, tema ou autor..." oninput="searchMods(this.value)">
+    </div>
+
+    <section id="sec-hist-geral" class="menu-section hist-g animate-in" data-disc="hist-geral">
+      <h2>História — Frente A: História Geral (19 Módulos)</h2>
+      <p class="menu-sub">Ordem cronológica, da teoria da história e Antiguidade ao Tempo Presente.</p>
+      <div class="mod-grid">
+        <a class="mod-link mod-item" data-title="g01 introdução aos estudos históricos e historiografia do conceito de história e suas funções sociais às escolas historiográficas, método histórico, crítica das fontes, tempo, periodização crítica, memória e patrimônio." href="./historia/geral/m01/index.html"><span><span class="mod-code">G01</span>Introdução aos Estudos Históricos e Historiografia</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g02 antiguidade oriental e africana: crescente fértil, mesopotâmia, egito, núbia/kush, fenícios, persas e hebreus do modo de produção asiático e das sociedades hidráulicas às grandes civilizações da mesopotâmia, do vale do nilo (egito e reino de kush/méroe) e do oriente próximo." href="./historia/geral/m02/index.html"><span><span class="mod-code">G02</span>Antiguidade Oriental e Africana: Crescente Fértil, Mesopotâmia, Egito, Núbia/Kush, Fenícios, Persas e Hebreus</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g03 antiguidade clássica i: grécia antiga — da pólis ao helenismo geografia, povos formadores e identidade pan-helênica; os cinco períodos da história grega; atenas, reformas democráticas e escravismo; esparta e o militarismo; guerras médicas, peloponeso, helenismo e o legado clássico." href="./historia/geral/m03/index.html"><span><span class="mod-code">G03</span>Antiguidade Clássica I: Grécia Antiga — Da Pólis ao Helenismo</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g04 antiguidade clássica ii: roma antiga — do lácio ao império mediterrânico geografia, povos formadores e fundação; monarquia, república (magistraturas, conflito das ordens, guerras púnicas, crise agrária e triunviratos); alto e baixo império, cristianismo, colonato e legado romano." href="./historia/geral/m04/index.html"><span><span class="mod-code">G04</span>Antiguidade Clássica II: Roma Antiga — Do Lácio ao Império Mediterrânico</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g05 idade média ocidental e oriental da queda do império romano do ocidente (476) ao apogeu medieval: reinos germânicos, império carolíngio, sistema feudal, poder da igreja católica, império bizantino e expansão islâmica." href="./historia/geral/m05/index.html"><span><span class="mod-code">G05</span>Idade Média Ocidental e Oriental</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g06 baixa idade média, crise do feudalismo e formação das monarquias nacionais da fragmentação feudal à centralização monárquica (séculos xiii–xvi): crise do século xiv, aliança rei-burguesia, revolução militar, casos da frança, inglaterra, portugal, espanha e sacro império, identidade nacional e herança para o brasil." href="./historia/geral/m06/index.html"><span><span class="mod-code">G06</span>Baixa Idade Média, Crise do Feudalismo e Formação das Monarquias Nacionais</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g07 renascimento, reformas religiosas e absolutismo as bases da idade moderna (séculos xiv–xvii): renascimento cultural e científico, reformas protestantes, contrarreforma católica, estado absolutista e mercantilismo." href="./historia/geral/m07/index.html"><span><span class="mod-code">G07</span>Renascimento, Reformas Religiosas e Absolutismo</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g08 história da áfrica: antiguidade, impérios subsaarianos, povos, islã e era colonial da diversidade étnico-linguística e das civilizações do nilo, cuxe, axum e cartago aos impérios de gana, mali, songai, congo e iorubá, oralidade dos griots, metalurgia do ferro, expansão islâmica, partilha colonial e legado no brasil." href="./historia/geral/m08/index.html"><span><span class="mod-code">G08</span>História da África: Antiguidade, Impérios Subsaarianos, Povos, Islã e Era Colonial</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g09 expansão marítima, colonização da américa e tráfico atlântico das grandes navegações ibéricas à construção do sistema atlântico (séculos xv–xviii): metalismo e tratado de tordesilhas, civilizações maias, astecas e incas, conquista e administração espanhola, treze colônias inglesas e a diáspora do tráfico transatlântico de escravizados." href="./historia/geral/m09/index.html"><span><span class="mod-code">G09</span>Expansão Marítima, Colonização da América e Tráfico Atlântico</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g10 iluminismo e revoluções burguesas (inglesa e eua) do século das luzes à crise do antigo regime (séculos xvii–xviii): contratualismo, liberalismo, enciclopédia e despotismo esclarecido; revoluções inglesas (puritana e gloriosa) e monarquia parlamentar; independência e constituição dos estados unidos." href="./historia/geral/m10/index.html"><span><span class="mod-code">G10</span>Iluminismo e Revoluções Burguesas (Inglesa e EUA)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g11 revolução francesa (1789–1799): do antigo regime ao 18 brumário crise do antigo regime e sociedade dos três estados, iluminismo, queda da bastilha, assembleia nacional, convenção e terror jacobino, diretório, 18 brumário, revolução haitiana e legado no brasil." href="./historia/geral/m11/index.html"><span><span class="mod-code">G11</span>Revolução Francesa (1789–1799): Do Antigo Regime ao 18 Brumário</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g12 revolução industrial, movimento operário e doutrinas sociais do pioneirismo inglês à era dos monopólios (séculos xviii–xix): cercamentos, 1ª e 2ª revoluções industriais, taylorismo e fordismo, urbanização e disciplina do relógio, resistências operárias (ludismo, cartismo e trade unions) e doutrinas sociais (socialismo utópico, marxismo, anarquismo e rerum novarum)." href="./historia/geral/m12/index.html"><span><span class="mod-code">G12</span>Revolução Industrial, Movimento Operário e Doutrinas Sociais</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g13 era napoleônica, século xix europeu e independências na américa espanhola do 18 de brumário à remodelação do mundo atlântico (1799–1871): consulado, código civil e império napoleônico, bloqueio continental, congresso de viena e santa aliança, revoluções de 1830, 1848 e comuna de paris (1871), unificações da itália e da alemanha e independências hispano-americanas (bolívar, san martín, méxico, caudilhismo e doutrina monroe)." href="./historia/geral/m13/index.html"><span><span class="mod-code">G13</span>Era Napoleônica, Século XIX Europeu e Independências na América Espanhola</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g14 imperialismo, neocolonialismo e primeira guerra mundial (1914–1918) da expansão capitalista sobre a áfrica e a ásia ao colapso da belle époque: segunda revolução industrial, darwinismo social, conferência de berlim, paz armada, trincheiras, 1917, tratado de versalhes e redesenho do mapa mundial." href="./historia/geral/m14/index.html"><span><span class="mod-code">G14</span>Imperialismo, Neocolonialismo e Primeira Guerra Mundial (1914–1918)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g15 a revolução russa (1917): do czarismo à consolidação da urss autocracia dos romanov e desenvolvimento desigual e combinado, ensaio geral de 1905, fevereiro e outubro de 1917, guerra civil, nep, fundação da urss, disputa stalin × trotsky, vanguardas artísticas e legado no século xx." href="./historia/geral/m15/index.html"><span><span class="mod-code">G15</span>A Revolução Russa (1917): Do Czarismo à Consolidação da URSS</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g16 a crise de 1929, a grande depressão e os regimes totalitários (nazifascismo) do colapso da bolsa de nova york e do new deal keynesiano à ascensão do fascismo italiano, do nazismo alemão, do salazarismo português e do franquismo na guerra civil espanhola." href="./historia/geral/m16/index.html"><span><span class="mod-code">G16</span>A Crise de 1929, a Grande Depressão e os Regimes Totalitários (Nazifascismo)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g17 a segunda guerra mundial (1939–1945) e a nova ordem global das tensões da &#x27;era da catástrofe&#x27; às três fases e teatros de guerra, o holocausto, a participação da feb brasileira, a criação da onu e a bipolarização da guerra fria." href="./historia/geral/m17/index.html"><span><span class="mod-code">G17</span>A Segunda Guerra Mundial (1939–1945) e a Nova Ordem Global</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g18 guerra fria, descolonização afro-asiática, fim da urss e tempo presente da ordem bipolar à multipolaridade do século xxi (1945–presente): doutrina truman, plano marshall, otan e pacto de varsóvia, china, coreia, cuba e vietnã, bandung, apartheid, perestroika, globalização e desafios contemporâneos." href="./historia/geral/m18/index.html"><span><span class="mod-code">G18</span>Guerra Fria, Descolonização Afro-Asiática, Fim da URSS e Tempo Presente</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="g19 américa latina no século xx: revoluções (mexicana, cubana e nicaraguense), populismos e ditaduras da revolução mexicana (1910–1917) e dos populismos clássicos (peronismo, cardenismo e varguismo) às revoluções cubana (1959) e nicaraguense/sandinista (1979), à via chilena de salvador allende e às ditaduras civis-militares da operação condor." href="./historia/geral/m19/index.html"><span><span class="mod-code">G19</span>América Latina no Século XX: Revoluções (Mexicana, Cubana e Nicaraguense), Populismos e Ditaduras</span><span class="status-tag">Disponível</span></a>
+      </div>
+    </section>
+
+    <section id="sec-hist-brasil" class="menu-section hist-b animate-in" data-disc="hist-brasil">
+      <h2>História — Frente B: História do Brasil (18 Módulos)</h2>
+      <p class="menu-sub">Ordem cronológica, dos povos originários ao Brasil contemporâneo.</p>
+      <div class="mod-grid">
+        <a class="mod-link mod-item" data-title="b01 povos originários e período pré-colonial (1500–1530) diversidade indígena e troncos linguísticos, organização social e antropofagia tupi, chegada de cabral, carta de caminha, extração do pau-brasil, ameaça francesa e transição para a colonização efetiva." href="./historia/brasil/b01/index.html"><span><span class="mod-code">B01</span>Povos Originários e Período Pré-Colonial (1500–1530)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b02 início da colonização e economia açucareira capitanias hereditárias, governo-geral, jesuítas e câmaras municipais, pacto colonial, sistema de plantation, engrenagem do engenho, capital holandês e sociedade patriarcal açucareira." href="./historia/brasil/b02/index.html"><span><span class="mod-code">B02</span>Início da Colonização e Economia Açucareira</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b03 sociedade colonial, união ibérica e expansão territorial da união ibérica e das invasões holandesas no nordeste açucareiro à interiorização colonial pelas entradas, bandeiras, pecuária, drogas do sertão e tratados de limites." href="./historia/brasil/b03/index.html"><span><span class="mod-code">B03</span>Sociedade Colonial, União Ibérica e Expansão Territorial</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b04 escravidão e resistências indígenas e afro-brasileiras da escravidão indígena e da transição ao tráfico atlântico de africanos ao cotidiano do trabalho escravizado, às múltiplas formas de resistência, ao quilombo dos palmares e às revoltas indígenas." href="./historia/brasil/b04/index.html"><span><span class="mod-code">B04</span>Escravidão e Resistências Indígenas e Afro-Brasileiras</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b05 ciclo do ouro, sociedade mineradora e crise colonial da descoberta aurífera em minas gerais, goiás e mato grosso ao sistema fiscal português, sociedade urbana, barroco, arcadismo, reformas pombalinas e rebeliões nativistas e emancipacionistas." href="./historia/brasil/b05/index.html"><span><span class="mod-code">B05</span>Ciclo do Ouro, Sociedade Mineradora e Crise Colonial</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b06 período joanino e independência do brasil (1808–1822) do bloqueio continental e transferência da corte portuguesa ao fim do pacto colonial, reformas joaninas, revolução pernambucana de 1817, revolução do porto, 7 de setembro e guerras de independência." href="./historia/brasil/b06/index.html"><span><span class="mod-code">B06</span>Período Joanino e Independência do Brasil (1808–1822)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b07 primeiro reinado (1822–1831) e período regencial (1831–1840) da constituinte de 1823 e constituição outorgada de 1824 à confederação do equador, guerra da cisplatina, abdicação, regências, revoltas regenciais e golpe da maioridade." href="./historia/brasil/b07/index.html"><span><span class="mod-code">B07</span>Primeiro Reinado (1822–1831) e Período Regencial (1831–1840)</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b08 segundo reinado: política, economia cafeeira e guerra do paraguai parlamentarismo às avessas, saquaremas e luzias, revolução praieira, vale do paraíba × oeste paulista, era mauá, lei de terras, questão christie e guerra do paraguai." href="./historia/brasil/b08/index.html"><span><span class="mod-code">B08</span>Segundo Reinado: Política, Economia Cafeeira e Guerra do Paraguai</span><span class="status-tag">Disponível</span></a>
+        <a class="mod-link mod-item" data-title="b09 segundo reinado: crise da escravidão e proclamação da república bill aberdeen, leis abolicionistas graduais, imigração (parceria × colonato), protagonismo negro e abolicionista, lei áurea, questões religiosa e militar, positivismo, prp e 15 de novembro de 1889." href="./historia/brasil/b09/index.html"><span><span class="mod-code">B09</span>Segundo Reinado: Crise da Escravidão e Proclamação da República</span><span class="status-tag">Disponível</span></a>
+        <div class="mod-soon mod-item" data-title="b10 primeira república: estrutura política e oligarquias"><span><span class="mod-code">B10</span>Primeira República: Estrutura Política e Oligarquias</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b11 primeira república: movimentos sociais e semana de 22"><span><span class="mod-code">B11</span>Primeira República: Movimentos Sociais e Semana de 22</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b12 era vargas: provisório, constitucional e estado novo"><span><span class="mod-code">B12</span>Era Vargas: Provisório, Constitucional e Estado Novo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b13 cultura, mídia e resistência na era vargas"><span><span class="mod-code">B13</span>Cultura, Mídia e Resistência na Era Vargas</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b14 república democrática (1945–1964): populismo e jk"><span><span class="mod-code">B14</span>República Democrática (1945–1964): Populismo e JK</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b15 golpe de 1964 e regime civil-militar"><span><span class="mod-code">B15</span>Golpe de 1964 e Regime Civil-Militar</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b16 resistência cultural e política à ditadura militar"><span><span class="mod-code">B16</span>Resistência Cultural e Política à Ditadura Militar</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b17 redemocratização e constituição de 1988"><span><span class="mod-code">B17</span>Redemocratização e Constituição de 1988</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="b18 brasil contemporâneo (1990–século xxi)"><span><span class="mod-code">B18</span>Brasil Contemporâneo (1990–Século XXI)</span><span class="status-tag soon">Em breve</span></div>
+      </div>
+    </section>
+
+    <section id="sec-arte" class="menu-section arte animate-in" data-disc="arte">
+      <h2>História da Arte (16 Módulos)</h2>
+      <p class="menu-sub">Leitura formal, iconográfica e estética, articulada aos contextos históricos.</p>
+      <div class="mod-grid">
+        <div class="mod-soon mod-item" data-title="arte pré-histórica e antiguidade oriental a01"><span><span class="mod-code">A01</span>Arte Pré-Histórica e Antiguidade Oriental</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="arte clássica: grécia e roma a02"><span><span class="mod-code">A02</span>Arte Clássica: Grécia e Roma</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="arte medieval: bizantina, românica e gótica a03"><span><span class="mod-code">A03</span>Arte Medieval: Bizantina, Românica e Gótica</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="renascimento italiano e nórdico a04"><span><span class="mod-code">A04</span>Renascimento Italiano e Nórdico</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="barroco europeu e barroco mineiro a05"><span><span class="mod-code">A05</span>Barroco Europeu e Barroco Mineiro</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="neoclassicismo, missão francesa e academicismo a06"><span><span class="mod-code">A06</span>Neoclassicismo, Missão Francesa e Academicismo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="romantismo e realismo a07"><span><span class="mod-code">A07</span>Romantismo e Realismo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="impressionismo, pós-impressionismo e fotografia a08"><span><span class="mod-code">A08</span>Impressionismo, Pós-Impressionismo e Fotografia</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="vanguardas europeias i: fauvismo, expressionismo e cubismo a09"><span><span class="mod-code">A09</span>Vanguardas Europeias I: Fauvismo, Expressionismo e Cubismo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="vanguardas europeias ii: futurismo, dadaísmo e surrealismo a10"><span><span class="mod-code">A10</span>Vanguardas Europeias II: Futurismo, Dadaísmo e Surrealismo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="modernismo brasileiro i: antecedentes e semana de 1922 a11"><span><span class="mod-code">A11</span>Modernismo Brasileiro I: Antecedentes e Semana de 1922</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="modernismo brasileiro ii: antropofagia e anos 1930–1940 a12"><span><span class="mod-code">A12</span>Modernismo Brasileiro II: Antropofagia e Anos 1930–1940</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="arte moderna internacional: muralismo mexicano e bauhaus a13"><span><span class="mod-code">A13</span>Arte Moderna Internacional: Muralismo Mexicano e Bauhaus</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="concretismo, neoconcretismo e tropicalismo a14"><span><span class="mod-code">A14</span>Concretismo, Neoconcretismo e Tropicalismo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="arte indígena, arte afro-brasileira e diáspora a15"><span><span class="mod-code">A15</span>Arte Indígena, Arte Afro-Brasileira e Diáspora</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="arte contemporânea, street art e patrimônio digital a16"><span><span class="mod-code">A16</span>Arte Contemporânea, Street Art e Patrimônio Digital</span><span class="status-tag soon">Em breve</span></div>
+      </div>
+    </section>
+
+    <section id="sec-filosofia" class="menu-section fil animate-in" data-disc="filosofia">
+      <h2>Filosofia (32 Módulos)</h2>
+      <p class="menu-sub">Fundamentos conceituais, epistemológicos, éticos e políticos.</p>
+      <div class="mod-grid">
+        <div class="mod-soon mod-item" data-title="do mito ao logos e origem da filosofia f01"><span><span class="mod-code">F01</span>Do Mito ao Logos e Origem da Filosofia</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="pré-socráticos f02"><span><span class="mod-code">F02</span>Pré-Socráticos</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="sofistas e sócrates f03"><span><span class="mod-code">F03</span>Sofistas e Sócrates</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="platão: teoria do conhecimento e metafísica f04"><span><span class="mod-code">F04</span>Platão: Teoria do Conhecimento e Metafísica</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="platão: política e justiça f05"><span><span class="mod-code">F05</span>Platão: Política e Justiça</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="aristóteles: metafísica e conhecimento f06"><span><span class="mod-code">F06</span>Aristóteles: Metafísica e Conhecimento</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="aristóteles: ética e política f07"><span><span class="mod-code">F07</span>Aristóteles: Ética e Política</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="filosofia helenística f08"><span><span class="mod-code">F08</span>Filosofia Helenística</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="filosofia patrística: santo agostinho f09"><span><span class="mod-code">F09</span>Filosofia Patrística: Santo Agostinho</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="filosofia escolástica: tomás de aquino e ockham f10"><span><span class="mod-code">F10</span>Filosofia Escolástica: Tomás de Aquino e Ockham</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="renascimento e humanismo: montaigne e ciência moderna f11"><span><span class="mod-code">F11</span>Renascimento e Humanismo: Montaigne e Ciência Moderna</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="maquiavel e o realismo político f12"><span><span class="mod-code">F12</span>Maquiavel e o Realismo Político</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="contratualismo i: thomas hobbes f13"><span><span class="mod-code">F13</span>Contratualismo I: Thomas Hobbes</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="contratualismo ii: john locke f14"><span><span class="mod-code">F14</span>Contratualismo II: John Locke</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="contratualismo iii: jean-jacques rousseau f15"><span><span class="mod-code">F15</span>Contratualismo III: Jean-Jacques Rousseau</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="racionalismo moderno: rené descartes f16"><span><span class="mod-code">F16</span>Racionalismo Moderno: René Descartes</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="empirismo britânico: david hume f17"><span><span class="mod-code">F17</span>Empirismo Britânico: David Hume</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="criticismo de kant: teoria do conhecimento f18"><span><span class="mod-code">F18</span>Criticismo de Kant: Teoria do Conhecimento</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="ética kantiana e autonomia f19"><span><span class="mod-code">F19</span>Ética Kantiana e Autonomia</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="lógica e argumentação filosófica f20"><span><span class="mod-code">F20</span>Lógica e Argumentação Filosófica</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="estética filosófica f21"><span><span class="mod-code">F21</span>Estética Filosófica</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="filosofia da história, dialética e práxis: hegel, marx e freire f22"><span><span class="mod-code">F22</span>Filosofia da História, Dialética e Práxis: Hegel, Marx e Freire</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="crítica à moral e genealogia: friedrich nietzsche f23"><span><span class="mod-code">F23</span>Crítica à Moral e Genealogia: Friedrich Nietzsche</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="fenomenologia, existencialismo e sujeito (beauvoir e butler) f24"><span><span class="mod-code">F24</span>Fenomenologia, Existencialismo e Sujeito (Beauvoir e Butler)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="escola de frankfurt, teoria crítica e esfera pública (habermas/chauí) f25"><span><span class="mod-code">F25</span>Escola de Frankfurt, Teoria Crítica e Esfera Pública (Habermas/Chauí)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="política contemporânea: hannah arendt e esfera pública f26"><span><span class="mod-code">F26</span>Política Contemporânea: Hannah Arendt e Esfera Pública</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="poder, biopolítica e estado de exceção (foucault e agamben) f27"><span><span class="mod-code">F27</span>Poder, Biopolítica e Estado de Exceção (Foucault e Agamben)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="ética contemporânea i: utilitarismo, justiça e reconhecimento (fraser) f28"><span><span class="mod-code">F28</span>Ética Contemporânea I: Utilitarismo, Justiça e Reconhecimento (Fraser)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="ética contemporânea ii: bioética, ética animal (singer) e krenak f29"><span><span class="mod-code">F29</span>Ética Contemporânea II: Bioética, Ética Animal (Singer) e Krenak</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="epistemologia contemporânea, epistemicídio (carneiro) e saberes f30"><span><span class="mod-code">F30</span>Epistemologia Contemporânea, Epistemicídio (Carneiro) e Saberes</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="antropologia filosófica: guy debord e byung-chul han f31"><span><span class="mod-code">F31</span>Antropologia Filosófica: Guy Debord e Byung-Chul Han</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="filosofia política atual: fanon, mbembe e djamila ribeiro f32"><span><span class="mod-code">F32</span>Filosofia Política Atual: Fanon, Mbembe e Djamila Ribeiro</span><span class="status-tag soon">Em breve</span></div>
+      </div>
+    </section>
+
+    <section id="sec-sociologia" class="menu-section soc animate-in" data-disc="sociologia">
+      <h2>Sociologia (32 Módulos)</h2>
+      <p class="menu-sub">Clássicos, contemporâneos internacionais e brasileiros, e Pensamento Social Brasileiro.</p>
+      <div class="mod-grid">
+        <div class="mod-soon mod-item" data-title="imaginação sociológica: senso comum vs. ciência s01"><span><span class="mod-code">S01</span>Imaginação Sociológica: Senso Comum vs. Ciência</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="origem da sociologia e positivismo (augusto comte) s02"><span><span class="mod-code">S02</span>Origem da Sociologia e Positivismo (Augusto Comte)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="émile durkheim: fato social e solidariedade s03"><span><span class="mod-code">S03</span>Émile Durkheim: Fato Social e Solidariedade</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="max weber: ação social, racionalização e dominação s04"><span><span class="mod-code">S04</span>Max Weber: Ação Social, Racionalização e Dominação</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="karl marx: classes sociais, trabalho e ideologia s05"><span><span class="mod-code">S05</span>Karl Marx: Classes Sociais, Trabalho e Ideologia</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="processos de socialização e instituições sociais s06"><span><span class="mod-code">S06</span>Processos de Socialização e Instituições Sociais</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="métodos de pesquisa em ciências sociais s07"><span><span class="mod-code">S07</span>Métodos de Pesquisa em Ciências Sociais</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="antropologia e conceito de cultura s08"><span><span class="mod-code">S08</span>Antropologia e Conceito de Cultura</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="identidade, diversidade e subculturas juvenis (stuart hall) s09"><span><span class="mod-code">S09</span>Identidade, Diversidade e Subculturas Juvenis (Stuart Hall)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="indústria cultural, espetáculo e mídia (adorno e debord) s10"><span><span class="mod-code">S10</span>Indústria Cultural, Espetáculo e Mídia (Adorno e Debord)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="consumo, estilo de vida e distinção (bourdieu e bauman) s11"><span><span class="mod-code">S11</span>Consumo, Estilo de Vida e Distinção (Bourdieu e Bauman)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="mídia, redes sociais, algoritmos e fake news (castells e han) s12"><span><span class="mod-code">S12</span>Mídia, Redes Sociais, Algoritmos e Fake News (Castells e Han)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="trabalho e transformações produtivas (taylorismo ao toyotismo) s13"><span><span class="mod-code">S13</span>Trabalho e Transformações Produtivas (Taylorismo ao Toyotismo)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="mundo do trabalho contemporâneo e uberização (ricardo antunes) s14"><span><span class="mod-code">S14</span>Mundo do Trabalho Contemporâneo e Uberização (Ricardo Antunes)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="estratificação social e desigualdades (jessé souza) s15"><span><span class="mod-code">S15</span>Estratificação Social e Desigualdades (Jessé Souza)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="globalização e crise ambiental (bauman, milton santos e krenak) s16"><span><span class="mod-code">S16</span>Globalização e Crise Ambiental (Bauman, Milton Santos e Krenak)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="migrações internacionais, refugiados e xenofobia s17"><span><span class="mod-code">S17</span>Migrações Internacionais, Refugiados e Xenofobia</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="questão urbana e direito à cidade (harvey e milton santos) s18"><span><span class="mod-code">S18</span>Questão Urbana e Direito à Cidade (Harvey e Milton Santos)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="questão agrária e conflitos no campo s19"><span><span class="mod-code">S19</span>Questão Agrária e Conflitos no Campo</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="ciência política: estado moderno, governo e poder s20"><span><span class="mod-code">S20</span>Ciência Política: Estado Moderno, Governo e Poder</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="sistemas políticos, eleitorais e partidos no brasil s21"><span><span class="mod-code">S21</span>Sistemas Políticos, Eleitorais e Partidos no Brasil</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="cidadania e direitos humanos (marshall, w. g. santos e j. m. carvalho) s22"><span><span class="mod-code">S22</span>Cidadania e Direitos Humanos (Marshall, W. G. Santos e J. M. Carvalho)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="democracia, autoritarismo e participação política s23"><span><span class="mod-code">S23</span>Democracia, Autoritarismo e Participação Política</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="movimentos sociais clássicos e contemporâneos s24"><span><span class="mod-code">S24</span>Movimentos Sociais Clássicos e Contemporâneos</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="racismo e relações étnico-raciais (lélia gonzalez, munanga, almeida) s25"><span><span class="mod-code">S25</span>Racismo e Relações Étnico-Raciais (Lélia Gonzalez, Munanga, Almeida)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="ações afirmativas, cotas, movimento negro e indígena s26"><span><span class="mod-code">S26</span>Ações Afirmativas, Cotas, Movimento Negro e Indígena</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="gênero, sexualidade e feminismos (saffioti, butler e fraser) s27"><span><span class="mod-code">S27</span>Gênero, Sexualidade e Feminismos (Saffioti, Butler e Fraser)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="violência, controle social e segurança pública (bourdieu e foucault) s28"><span><span class="mod-code">S28</span>Violência, Controle Social e Segurança Pública (Bourdieu e Foucault)</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="pensamento social brasileiro i: gilberto freyre e caio prado jr. s29"><span><span class="mod-code">S29</span>Pensamento Social Brasileiro I: Gilberto Freyre e Caio Prado Jr.</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="pensamento social brasileiro ii: sérgio buarque e raymundo faoro s30"><span><span class="mod-code">S30</span>Pensamento Social Brasileiro II: Sérgio Buarque e Raymundo Faoro</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="pensamento social brasileiro iii: florestan, furtado e darcy ribeiro s31"><span><span class="mod-code">S31</span>Pensamento Social Brasileiro III: Florestan, Furtado e Darcy Ribeiro</span><span class="status-tag soon">Em breve</span></div>
+        <div class="mod-soon mod-item" data-title="minorias simbólicas, organismos globais e século xxi s32"><span><span class="mod-code">S32</span>Minorias Simbólicas, Organismos Globais e Século XXI</span><span class="status-tag soon">Em breve</span></div>
+      </div>
+    </section>
+
+    <footer><div>HUMANAS COM RODRIGO • Portal Complementar do Extensivo</div><div style="margin-top: 8px;"><a class="social-btn" href="https://www.instagram.com/professorrodrigo_cn/" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span>@professorrodrigo_cn</span></a></div></footer>
+  </main>
+
+  <script>
+    function pulseNav(el) {
+      el.classList.remove('click-pulse');
+      void el.offsetWidth;
+      el.classList.add('click-pulse');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function filterDisc(disc, btn) {
+      if (btn) {
+        btn.classList.remove('click-pulse');
+        void btn.offsetWidth;
+        btn.classList.add('click-pulse');
+      }
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.disc === disc);
+      });
+      document.querySelectorAll('.menu-section').forEach(sec => {
+        if (disc === 'all' || sec.dataset.disc === disc) {
+          sec.classList.remove('hidden');
+          sec.classList.remove('animate-in');
+          void sec.offsetWidth;
+          sec.classList.add('animate-in');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function selectDisc(disc, card) {
+      card.classList.remove('click-pulse');
+      void card.offsetWidth;
+      card.classList.add('click-pulse');
+      filterDisc(disc, document.querySelector(`.filter-btn[data-disc="${disc}"]`));
+      document.querySelector(`.menu-section[data-disc="${disc}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function jumpTo(disc, navEl) {
+      pulseNav(navEl);
+      filterDisc(disc, document.querySelector(`.filter-btn[data-disc="${disc}"]`));
+    }
+
+    function searchMods(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('.mod-item').forEach(el => {
+        const match = !term || el.dataset.title.includes(term);
+        el.classList.toggle('hidden', !match);
+      });
+    }
+  </script>
+</body>
+</html>
