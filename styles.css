@@ -11,6 +11,10 @@
   --fil-soft: #F5F3FF;
   --soc: #0F766E;
   --soc-soft: #F0FDFA;
+  --geo: #15803D;
+  --geo-soft: #F0FDF4;
+  --red: #B91C1C;
+  --red-soft: #FEF2F2;
   --surface: #F8FAFC;
   --border: #E2E8F0;
   --text: #1E293B;
@@ -678,6 +682,18 @@ footer {
 .theme-hist-b { --mod-primary: var(--hist-b); --mod-soft: #F0F9FF; --mod-border: #BAE6FD; }
 .theme-hist-b .table-wrap th { background: var(--hist-b); }
 .theme-hist-b .table-wrap tbody tr:hover { background: var(--hist-b-soft); }
+.theme-fil { --mod-primary: var(--fil); --mod-soft: #F5F3FF; --mod-border: #DDD6FE; }
+.theme-fil .hero { background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%); }
+.theme-fil .table-wrap th { background: var(--fil); }
+.theme-fil .table-wrap tbody tr:hover { background: var(--fil-soft); }
+.theme-soc { --mod-primary: var(--soc); --mod-soft: #F0FDFA; --mod-border: #99F6E4; }
+.theme-soc .hero { background: linear-gradient(135deg, #115E59 0%, #0F766E 100%); }
+.theme-soc .table-wrap th { background: var(--soc); }
+.theme-soc .table-wrap tbody tr:hover { background: var(--soc-soft); }
+.theme-arte { --mod-primary: var(--arte); --mod-soft: #FFFBEB; --mod-border: #FDE68A; }
+.theme-arte .hero { background: linear-gradient(135deg, #92400E 0%, #B45309 100%); }
+.theme-arte .table-wrap th { background: var(--arte); }
+.theme-arte .table-wrap tbody tr:hover { background: var(--arte-soft); }
 
 /* Padrão Ouro v14 */
 .toc-box {
@@ -840,3 +856,254 @@ footer {
 .options li.opt-item:hover { background: #F1F5F9; border-color: #CBD5E1; }
 .options li.opt-correct { background: #DCFCE7 !important; border-color: #16A34A !important; color: #14532D; font-weight: 600; }
 .options li.opt-wrong { background: #FEE2E2 !important; border-color: #DC2626 !important; color: #7F1D1D; }
+
+/* Arena de Jogos — Vitrine Verticalizada na Página Inicial (v27) */
+.arena-home-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 5px solid #0F172A;
+  border-radius: 16px;
+  padding: 24px 22px;
+  margin-top: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+.arena-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.arena-home-head h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  color: var(--primary);
+}
+.arena-home-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.arena-vertical-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.arena-vpanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 88px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #FFFFFF;
+  border: 2px solid transparent;
+  background-size: cover;
+  background-position: center;
+  transition: min-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, box-shadow 0.28s ease, border-color 0.25s ease;
+}
+.arena-vpanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+.arena-vpanel.vp-desafio { background-image: url('./assets/img/historia-geral.jpg'); }
+.arena-vpanel.vp-desafio::before { background: linear-gradient(100deg, rgba(15,23,42,0.95) 0%, rgba(180,83,9,0.88) 100%); }
+.arena-vpanel.vp-perfil { background-image: url('./assets/img/historia-brasil.jpg'); }
+.arena-vpanel.vp-perfil::before { background: linear-gradient(100deg, rgba(27,54,93,0.93) 0%, rgba(3,105,161,0.84) 100%); }
+.arena-vpanel.vp-conexoes { background-image: url('./assets/img/filosofia.jpg'); }
+.arena-vpanel.vp-conexoes::before { background: linear-gradient(100deg, rgba(76,29,149,0.93) 0%, rgba(109,40,217,0.84) 100%); }
+.arena-vpanel.vp-tribunal { background-image: url('./assets/img/sociologia.jpg'); }
+.arena-vpanel.vp-tribunal::before { background: linear-gradient(100deg, rgba(17,94,89,0.93) 0%, rgba(15,118,110,0.84) 100%); }
+.arena-vpanel.vp-cronologia { background-image: url('./assets/img/historia-arte.jpg'); }
+.arena-vpanel.vp-cronologia::before { background: linear-gradient(100deg, rgba(146,64,14,0.93) 0%, rgba(180,83,9,0.84) 100%); }
+.arena-vpanel.vp-quemdisse { background-image: url('./assets/img/filosofia.jpg'); }
+.arena-vpanel.vp-quemdisse::before { background: linear-gradient(100deg, rgba(30,41,59,0.94) 0%, rgba(37,99,235,0.84) 100%); }
+
+.arena-vpanel:hover,
+.arena-vpanel:focus-visible {
+  min-height: 154px;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.22);
+  border-color: rgba(255, 255, 255, 0.55);
+  outline: none;
+}
+.arena-vpanel-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.arena-vpanel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arena-vpanel-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.arena-vpanel-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.arena-vpanel-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 5px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+.arena-vpanel-desc {
+  margin: 0;
+  font-size: 13.8px;
+  color: #E2E8F0;
+  line-height: 1.48;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.36s ease, opacity 0.32s ease, margin-top 0.3s ease;
+}
+.arena-vpanel:hover .arena-vpanel-desc,
+.arena-vpanel:focus-visible .arena-vpanel-desc {
+  max-height: 96px;
+  opacity: 1;
+  margin-top: 8px;
+}
+@media (max-width: 820px) {
+  .arena-vpanel {
+    min-height: 112px;
+  }
+  .arena-vpanel-desc {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 6px;
+  }
+}
+
+
+/* ====== ARENA HOME: TERMO & CRUZADAS (v28) ====== */
+.arena-vpanel.vp-termo { background-image: url('./assets/img/historia-geral.jpg'); }
+.arena-vpanel.vp-termo::before { background: linear-gradient(100deg, rgba(6,78,59,0.95) 0%, rgba(16,185,129,0.82) 100%); }
+.arena-vpanel.vp-cruzadas { background-image: url('./assets/img/historia-arte.jpg'); }
+.arena-vpanel.vp-cruzadas::before { background: linear-gradient(100deg, rgba(88,28,135,0.94) 0%, rgba(217,70,239,0.78) 100%); }
+
+/* ====== POLIMENTO ESTÉTICO FINAL (v28) ====== */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: radial-gradient(circle at top right, #eef2ff 0%, #f1f5f9 42%, #f8fafc 100%);
+}
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--primary);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+.topbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.brand {
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s ease;
+}
+.brand:hover { opacity: 0.85; }
+.section-card {
+  border-color: rgba(203, 213, 225, 0.85);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.mod-card, .disc-card, .q-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.mod-card:hover {
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+.btn, .btn-primary, .btn-secondary {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn:active, .btn-primary:active, .btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+.table-wrap table tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.72);
+}
+.table-wrap table tbody tr:hover {
+  background: rgba(239, 246, 255, 0.55);
+}
+footer {
+  border-top: 1px solid rgba(203, 213, 225, 0.65);
+  padding-top: 20px;
+}
+@media (max-width: 640px) {
+  .container { padding: 18px 14px 48px; }
+  .hero { padding: 24px 18px; border-radius: 14px; }
+  .arena-vpanel { padding: 15px 16px; }
+  .arena-vpanel-title { font-size: 17px; }
+}
+
+/* ====== ARENA HOME: 5 NOVOS JOGOS (v29) ====== */
+.arena-vpanel.vp-anacronismo { background-image: url('./assets/img/historia-brasil.jpg'); }
+.arena-vpanel.vp-anacronismo::before { background: linear-gradient(100deg, rgba(127,29,29,0.95) 0%, rgba(220,38,38,0.82) 100%); }
+.arena-vpanel.vp-duelo { background-image: url('./assets/img/filosofia.jpg'); }
+.arena-vpanel.vp-duelo::before { background: linear-gradient(100deg, rgba(49,46,129,0.95) 0%, rgba(99,102,241,0.82) 100%); }
+.arena-vpanel.vp-domino { background-image: url('./assets/img/sociologia.jpg'); }
+.arena-vpanel.vp-domino::before { background: linear-gradient(100deg, rgba(120,53,15,0.95) 0%, rgba(217,119,6,0.82) 100%); }
+.arena-vpanel.vp-fatomito { background-image: url('./assets/img/historia-geral.jpg'); }
+.arena-vpanel.vp-fatomito::before { background: linear-gradient(100deg, rgba(12,74,110,0.95) 0%, rgba(2,132,199,0.82) 100%); }
+.arena-vpanel.vp-mapa { background-image: url('./assets/img/historia-arte.jpg'); }
+.arena-vpanel.vp-mapa::before { background: linear-gradient(100deg, rgba(20,83,45,0.95) 0%, rgba(21,128,61,0.82) 100%); }
+
+
+/* ====== GEOGRAFIA THEME (v30) ====== */
+.nav-links a[data-color="geo"]:hover { background: var(--geo-soft); color: var(--geo); }
+.acc-panel.geo::before { background: linear-gradient(180deg, rgba(20,83,45,0.42) 0%, rgba(21,128,61,0.92) 100%); }
+.menu-section.geo { border-top: 4px solid var(--geo); }
+.menu-section.geo h2 { color: var(--geo); }
+.menu-section.geo .mod-code { background: var(--geo-soft); color: var(--geo); }
+.theme-geo { --mod-primary: var(--geo); --mod-soft: #F0FDF4; --mod-border: #BBF7D0; }
+.theme-geo .hero { background: linear-gradient(135deg, #14532D 0%, #15803D 100%); }
+.theme-geo .table-wrap th { background: var(--geo); }
+.theme-geo .table-wrap tbody tr:hover { background: var(--geo-soft); }
+
+
+/* ====== REDAÇÃO THEME (v32) ====== */
+.nav-links a[data-color="red"]:hover { background: var(--red-soft); color: var(--red); }
+.acc-panel.red::before { background: linear-gradient(180deg, rgba(127,29,29,0.44) 0%, rgba(185,28,28,0.92) 100%); }
+.menu-section.red { border-top: 4px solid var(--red); }
+.menu-section.red h2 { color: var(--red); }
+.menu-section.red .mod-code { background: var(--red-soft); color: var(--red); }
+.theme-red { --mod-primary: var(--red); --mod-soft: #FEF2F2; --mod-border: #FECACA; }
+.theme-red .hero { background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%); }
+.theme-red .table-wrap th { background: var(--red); }
+.theme-red .table-wrap tbody tr:hover { background: var(--red-soft); }
